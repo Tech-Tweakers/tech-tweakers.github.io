@@ -152,12 +152,20 @@ const CASES: CaseProps[] = [
     title: "Closed by default, then checked from the outside",
     intro:
       "A platform that moves money is a target. We made it reachable only through the company’s protection layer, and then went looking for the ways around it.",
+    stats: [
+      { value: "Every", label: "audit finding checked against the real code" },
+      { value: "Deny", label: "by default, between services and from outside" },
+    ],
     points: [
       "Nothing answers a direct visit to the servers; traffic has to come through the protection layer",
-      "We found a way around it ourselves, proved it from the outside, closed it, and made the safe setting the default everywhere",
       "Each service can only talk to what it needs; everything else is denied by default",
-      "An external security audit came in. We checked every finding against the real code and configuration, fixed what was real, and kept one record of all of it",
+      "Endpoints that only one partner should call accept that partner and nobody else",
+      "An external security audit came in. We checked every finding against the real code and configuration, fixed what was real, showed evidence for what wasn’t, and kept one record of all of it",
     ],
+    note: {
+      label: "What went wrong.",
+      text: "One gap came from a default of the cloud provider, not from anyone’s code: something internal could be reached from the open internet. We found it ourselves, proved it from the outside, closed it, and made the safe setting the default everywhere.",
+    },
     basis:
       "Each item was checked from outside the system after the change, not only configured. We leave the details out of a public page on purpose.",
   },
@@ -167,8 +175,13 @@ const CASES: CaseProps[] = [
     title: "Replacing parts while the platform keeps running",
     intro:
       "A core piece that routes traffic into the cluster was retired by its maintainers, and the company changed its name. Both had to change while trades kept flowing.",
+    stats: [
+      { value: "1 by 1", label: "addresses moved, each tested with real traffic" },
+      { value: "34 min", label: "lost, in the one move that went wrong" },
+    ],
     points: [
       "The new piece ran next to the old one, and we moved one address at a time, each tested with real traffic before the next",
+      "Every move could be undone in minutes by pointing the address back",
       "The new domain was prepared next to the old one, so the final switch is a planned, reversible step",
       "Addresses that customers’ tools depend on stay alive; nothing breaks for someone who doesn’t update",
     ],
@@ -184,12 +197,20 @@ const CASES: CaseProps[] = [
     title: "Fast code, reviewed by people",
     intro:
       "AI tools let a small team write a lot of code very quickly. That speed has a cost when nobody can review what comes in.",
+    stats: [
+      { value: "~50k", label: "lines added in about a month" },
+      { value: "100+", label: "files in the largest single change" },
+    ],
     points: [
-      "We measured it from the history: in about a month, around 50 thousand lines arrived in a few very large changes, the biggest touching more than a hundred files at once",
-      "The team adopted rules for it: one change per commit, small enough to review, with tests written alongside the code",
+      "We measured it from the history instead of arguing about it: who changed what, how much at once, and what had to be fixed afterwards",
+      "The team adopted rules for it: one change per commit, small enough to review, with tests written alongside the code and a test with every fix",
       "Prototypes made with AI are treated as a specification, not as code to copy into the product",
       "AI helps write and check, but it never commits, merges or deploys. A person approves every step",
     ],
+    note: {
+      label: "What went wrong.",
+      text: "Each large change mixed layout, logic and fixes, so review turned into a formality: nobody can read twenty thousand generated lines at once. Problems got through and only showed up when the code ran.",
+    },
     basis:
       "The numbers come from the project’s commit history. The rules were written by the client’s tech lead; our part was the data and the infrastructure, and making the pipeline enforce the rules is the next step.",
   },
