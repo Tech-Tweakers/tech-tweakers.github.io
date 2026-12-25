@@ -15,7 +15,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Cases | Tech Tweakers",
   description:
-    "How we moved a trading platform to a setup that grows with demand, costs a fraction as much to run, and can be rebuilt from code in about two hours.",
+    "How we moved a trading platform to a setup that grows with demand and costs a fraction as much to run, closed it to the open internet, changed its parts without stopping it, and kept AI-written code under human review.",
 };
 
 type Stat = { value: string; label: string; note: string };
@@ -63,6 +63,48 @@ function Block({
         {title}
       </h3>
       {children}
+    </div>
+  );
+}
+
+/** A shorter case: intro, a few points, an optional "what went wrong" and what it is based on. */
+function Brief({
+  icon: Icon,
+  tag,
+  title,
+  intro,
+  points,
+  wrong,
+  basis,
+}: {
+  icon: React.ComponentType<{ className?: string }>;
+  tag: string;
+  title: string;
+  intro: string;
+  points: string[];
+  wrong?: string;
+  basis: string;
+}) {
+  return (
+    <div className="rounded-xl border bg-card shadow-sm overflow-hidden">
+      <div className="p-8 md:p-10 space-y-6">
+        <div className="inline-flex items-center rounded-full border border-primary/20 bg-primary/5 px-3 py-1 text-sm font-medium text-primary">
+          <Icon className="mr-2 h-4 w-4" />
+          {tag}
+        </div>
+        <h2 className="text-2xl font-bold">{title}</h2>
+        <p className="text-muted-foreground max-w-2xl leading-relaxed">{intro}</p>
+        <Points items={points} />
+        {wrong && (
+          <p className="text-sm text-muted-foreground leading-relaxed flex items-start gap-3">
+            <TriangleAlert className="h-4 w-4 text-primary mt-0.5 shrink-0" />
+            <span>
+              <strong className="text-foreground">What went wrong.</strong> {wrong}
+            </span>
+          </p>
+        )}
+        <p className="text-xs text-muted-foreground border-t pt-4">{basis}</p>
+      </div>
     </div>
   );
 }
@@ -128,6 +170,7 @@ export default function CasesPage() {
                     "Moved the services one at a time onto a managed Kubernetes cluster (DigitalOcean DOKS), and switched the old servers off only after the new ones had proven themselves",
                     "Set Kubernetes to add copies of the app, and servers, when demand rises and remove them when it drops, so it only pays for what it uses",
                     "Left the system closed to the public by default, accepting only traffic that comes through the company’s protection layer",
+                    "Proved the path end to end with real use: a trading alert comes in, is checked and queued, and ends as a confirmed transaction on the blockchain",
                   ]}
                 />
               </Block>
@@ -220,7 +263,7 @@ export default function CasesPage() {
                   items={[
                     "Automatic Kubernetes upgrades from the provider are switched off. Upgrades are now a deliberate step, tried first and applied in a planned window",
                     "Bad settings are caught before they can reach production",
-                    "Changes reach production through a path with checks. Nothing goes live on its own: it needs two people to approve and a deliberate confirmation",
+                    "Nothing goes live on its own: a production deploy needs a deliberate, typed confirmation. Making it also wait for a second approver and for every check to pass is the next step",
                     "Monitoring runs outside the platform, on its own dedicated server, so it keeps working when the platform doesn’t",
                   ]}
                 />
@@ -280,6 +323,7 @@ export default function CasesPage() {
                     "Alarms that reach people: in production, critical alerts go straight to the team on Telegram, with no one needing to be looking at a screen. Elsewhere they stay quiet on purpose, so nobody learns to ignore them",
                     "One dashboard anyone can read (is something broken?), one for developers per service, one for traffic, one for container pressure, and one for load tests",
                     "Alerts for the servers, for the state of the cluster (restarts, out-of-memory kills, pods stuck waiting) and for pressure on each container",
+                    "What the cluster itself does (restarts, moves, failures to start) is kept next to the logs, so the history of an incident can be searched afterwards",
                     "The dashboards sit behind a login, and everything is deployed by pipeline like the rest",
                   ]}
                 />
@@ -301,6 +345,51 @@ export default function CasesPage() {
               </Block>
             </div>
           </div>
+        </div>
+      </Section>
+
+      {/* Cases 4–6 — shorter on purpose; security details stay out of a public page */}
+      <Section className="bg-linear-to-br from-primary/5 via-background to-background py-20">
+        <div className="grid gap-8 lg:grid-cols-3">
+          <Brief
+            icon={ShieldCheck}
+            tag="Security · 2026"
+            title="Closed by default, then checked from the outside"
+            intro="A platform that moves money is a target. We made it reachable only through the company’s protection layer, and then went looking for the ways around it."
+            points={[
+              "Nothing answers a direct visit to the servers; traffic has to come through the protection layer",
+              "We found a way around it ourselves, proved it from the outside, closed it, and made the safe setting the default everywhere",
+              "Each service can only talk to what it needs; everything else is denied by default",
+              "An external security audit came in. We checked every finding against the real code and configuration, fixed what was real, and kept one record of all of it",
+            ]}
+            basis="Each item was checked from outside the system after the change, not only configured. We leave the details out of a public page on purpose."
+          />
+          <Brief
+            icon={Activity}
+            tag="Change · 2026"
+            title="Replacing parts while the platform keeps running"
+            intro="A core piece that routes traffic into the cluster was retired by its maintainers, and the company changed its name. Both had to change while trades kept flowing."
+            points={[
+              "The new piece ran next to the old one, and we moved one address at a time, each tested with real traffic before the next",
+              "The new domain was prepared next to the old one, so the final switch is a planned, reversible step",
+              "Addresses that customers’ tools depend on stay alive; nothing breaks for someone who doesn’t update",
+            ]}
+            wrong="One move went wrong: a record was typed into the wrong field, and trading alerts were lost for 34 minutes. We wrote down what happened and changed how we do it: every move now ends with a real alert test before it counts as done."
+            basis="Timings come from the platform’s own logs and the incident report we wrote afterwards."
+          />
+          <Brief
+            icon={Gauge}
+            tag="Engineering with AI · 2026"
+            title="Fast code, reviewed by people"
+            intro="AI tools let a small team write a lot of code very quickly. That speed has a cost when nobody can review what comes in."
+            points={[
+              "We measured it from the history: in about a month, around 50 thousand lines arrived in a few very large changes, the biggest touching more than a hundred files at once",
+              "The team adopted rules for it: one change per commit, small enough to review, with tests written alongside the code",
+              "Prototypes made with AI are treated as a specification, not as code to copy into the product",
+              "AI helps write and check, but it never commits, merges or deploys. A person approves every step",
+            ]}
+            basis="The numbers come from the project’s commit history. The rules were written by the client’s tech lead; our part was the data and the infrastructure, and making the pipeline enforce the rules is the next step."
+          />
         </div>
       </Section>
 
