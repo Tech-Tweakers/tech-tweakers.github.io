@@ -1,6 +1,5 @@
 import { Section } from "@/components/layout/Section";
 import Link from "next/link";
-import Image from "next/image";
 import {
   Pickaxe,
   MessageSquare,
@@ -18,7 +17,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Miner — Golden Hen Suite | Tech Tweakers",
   description:
-    "Mine SOL from volatility. A non-custodial, sell-only engine on Solana that sells SOL into strength, buys it back cheaper, and knows when to stop. In one live 30-day run: +12.8% in SOL while the price fell 16%, with the engine itself behind about a third of that.",
+    "Mine SOL from volatility. A non-custodial, sell-only engine on Solana that sells SOL into strength, buys it back cheaper, and knows when to stop. In one live 30-day run the wallet ended with 32% more SOL while the price fell 34%; the engine itself was behind about 0.22 SOL of the 0.78.",
 };
 
 const mechanics = [
@@ -73,8 +72,8 @@ const sweepers = [
 
 const proofPoints = [
   {
-    title: "The idle days are the point",
-    body: "In one 30-day run it closed trades on 20 of 31 calendar days and sat still on the other 11, on purpose. The longest pause was a full week: the price drifted with almost no movement, sitting well above where its open positions were waiting. Earlier versions kept trading into that, and every trade turned into another stuck position, which bled the wallet. This one stopped and waited, and when the price moved again it opened 25 trades in a single day. It took us nine months to learn to contain that bleed.",
+    title: "The rally is its weak spot, and we show it",
+    body: "A sell-only engine sells into strength, so a fast rally outruns it. In that run SOL jumped 19% in two days, from $65.85 to $78.29, and the mined total dropped from +0.787 to +0.454 SOL, about 40% given back on paper. Then the price came back down to the waiting positions and the number recovered to +0.784. Eight positions expired without rebuying. We would rather you see that than a straight line.",
   },
   {
     title: "The ruler is SOL, not the dollar",
@@ -82,7 +81,7 @@ const proofPoints = [
   },
   {
     title: "Where the number comes from",
-    body: "Of the +0.166 SOL, about +0.058 is the engine itself, measured against just holding the same mix. About +0.109 is idle USDC that bought more SOL because the price fell. In dollars, cashing out at the end would have been −$8.58. We show all three because one number alone misleads.",
+    body: "Of the +0.784 SOL, about +0.224 is the engine itself, measured against just holding the same mix. About +0.560 is idle USDC that bought more SOL because the price fell. In dollars, cashing out at the end would have been −$32.60. We show all three because one number alone misleads.",
   },
   {
     title: "Not a promise of profit",
@@ -111,15 +110,18 @@ export default function HenPage() {
             Golden Hen Suite · Mining Engine
           </div>
           <h1 className="text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl text-balance">
-            The market dropped 16%.
+            Sells into strength.
             <br />
-            <span className="text-primary">Our SOL grew 13%.</span>
+            <span className="text-primary">Rebuys cheaper. Waits.</span>
           </h1>
           <p className="text-xl text-muted-foreground leading-relaxed max-w-3xl">
-            Same 30 days. The price of SOL fell 16%, and the wallet ended with{" "}
-            <strong className="text-foreground">12.8% more SOL</strong> than it
-            started, counted in SOL. Not a prediction. Not a backtest. A real engine, running
-            live on Solana, mining volatility instead of betting on direction.
+            In one real 30-day run the price of SOL fell 34% and the wallet
+            ended with{" "}
+            <strong className="text-foreground">32% more SOL</strong>, counted
+            in SOL. About a third of that was the engine; the rest was idle
+            USDC buying a falling price. All three rulers are below. Not a
+            prediction. Not a backtest. A real engine, running live on Solana,
+            mining volatility instead of betting on direction.
           </p>
           <p className="text-base text-muted-foreground max-w-3xl">
             You&apos;re holding SOL anyway. It&apos;s sitting there doing
@@ -331,9 +333,9 @@ export default function HenPage() {
               a real swap, every sweep a real transaction, the whole ledger
               reconcilable against the blockchain down to a gas-and-dust gap of
               cents. It runs live, with real capital, through bull, bear, and
-              lateral, and its best trick is knowing when to stop: when the
-              tide is against it, it sits still. Not a demo that never faced
-              the market.
+              lateral, and it does not chase: a position that does not
+              fill waits for the price instead of being forced. Not a demo that
+              never faced the market.
             </p>
           </div>
 
@@ -342,77 +344,47 @@ export default function HenPage() {
             <div className="flex items-center justify-between mb-6">
               <span className="text-sm font-semibold">One real run</span>
               <span className="font-mono text-xs text-muted-foreground">
-                Sep 25 – Oct 25, 2026 · 30 days
+                Oct 26 – Nov 25, 2026 · 30 days
               </span>
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-6">
               <div>
-                <div className="text-3xl font-bold text-primary">+12.8%</div>
+                <div className="text-3xl font-bold text-primary">+32%</div>
                 <div className="text-xs text-muted-foreground mt-1">
                   more SOL, measured in SOL
                 </div>
               </div>
               <div>
-                <div className="text-3xl font-bold text-red-500">−16%</div>
+                <div className="text-3xl font-bold text-red-500">−34%</div>
                 <div className="text-xs text-muted-foreground mt-1">
                   SOL price over the same days
                 </div>
               </div>
               <div>
-                <div className="text-3xl font-bold">125</div>
+                <div className="text-3xl font-bold">263</div>
                 <div className="text-xs text-muted-foreground mt-1">
                   harvests closed
                 </div>
               </div>
               <div>
-                <div className="text-3xl font-bold">11</div>
+                <div className="text-3xl font-bold">+9%</div>
                 <div className="text-xs text-muted-foreground mt-1">
-                  days it chose to sit still
+                  the engine itself, vs holding the same mix
                 </div>
               </div>
             </div>
             <p className="text-sm text-muted-foreground leading-relaxed mt-6 border-t pt-5">
               Three rulers, one run. In SOL the wallet grew{" "}
-              <strong className="text-foreground">+0.166 SOL</strong>. Against
+              <strong className="text-foreground">+0.784 SOL</strong>. Against
               just holding the same mix, the engine added{" "}
-              <strong className="text-foreground">+0.058 SOL</strong>; the rest
+              <strong className="text-foreground">+0.224 SOL</strong>; the rest
               is idle USDC that bought more SOL as the price fell. In dollars,
               cashing out at the end would have been{" "}
-              <strong className="text-foreground">−$8.58</strong>. The ruler is
-              SOL, not the dollar: the price fell, the coin count rose. It sat
-              still on 11 of the 31 days, and that is the discipline that kept
-              the capital to harvest the drop.
+              <strong className="text-foreground">−$32.60</strong>. The ruler is
+              SOL, not the dollar: the price fell, the coin count rose. Later
+              runs, in a narrow sideways market, have been slower; we will
+              publish them the same way when they close.
             </p>
-          </div>
-
-          {/* Live run (screenshot) */}
-          <div className="grid gap-8 md:grid-cols-[minmax(0,22rem)_1fr] items-center rounded-xl border bg-card p-6 sm:p-8">
-            <figure className="mx-auto w-full max-w-sm">
-              <Image
-                src="/hen-run-live.png"
-                alt="Miner dashboard showing a live run: mined so far in SOL, the wallet split between SOL and USDC, and the most recent harvests"
-                width={464}
-                height={600}
-                className="w-full h-auto rounded-xl border"
-              />
-              <figcaption className="mt-3 text-center font-mono text-xs text-muted-foreground">
-                Current test run
-              </figcaption>
-            </figure>
-            <div className="space-y-4">
-              <h3 className="text-xl font-bold">Another run, live right now</h3>
-              <p className="text-muted-foreground leading-relaxed">
-                The next run is already going, with more capital than the last
-                one. This is the panel as it looks while it runs: what it mined
-                so far, split between the engine and idle USDC, what it cost to
-                run, and the harvests as they close.
-              </p>
-              <p className="text-sm text-muted-foreground leading-relaxed">
-                It is a test run, a few days old, so we are not drawing
-                conclusions from it. We will publish the result when it closes,
-                the same way we did this one.
-              </p>
-            </div>
           </div>
 
           <div className="grid lg:grid-cols-2 gap-10 items-start">
