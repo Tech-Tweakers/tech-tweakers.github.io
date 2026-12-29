@@ -205,8 +205,9 @@ export default function HenPage() {
               Miner doesn&apos;t predict direction — it extracts SOL from the
               market&apos;s movement itself. It sells into the highs and rebuys
               cheaper on the turn, and keeps the ammunition ready for the next
-              swing. Each move only has to happen without a loss — the result
-              comes from the accumulation, not from being right.
+              swing. A vein closes at its mark or expires as a dud; it is never
+              forced shut at a loss. The result comes from the accumulation,
+              not from being right.
             </p>
           </div>
 
@@ -240,7 +241,7 @@ export default function HenPage() {
               />
               <circle cx="260" cy="56" r="5" className="fill-foreground" />
               <circle cx="590" cy="118" r="6" className="fill-primary" />
-              <g className="fill-current font-mono" fontSize="12">
+              <g className="hidden sm:block fill-current font-mono" fontSize="12">
                 <text x="270" y="44">
                   sold 1.276 SOL @ $92.91
                 </text>
@@ -255,6 +256,12 @@ export default function HenPage() {
                 </text>
               </g>
             </svg>
+            {/* On a phone the labels inside the drawing would shrink with it. */}
+            <ul className="sm:hidden space-y-1 font-mono text-xs text-muted-foreground">
+              <li>Oct 29, 21:29 · sold 1.276 SOL @ $92.91</li>
+              <li>vein $92.31 (−$0.60)</li>
+              <li className="text-primary">struck 4 h later · +$0.665 net</li>
+            </ul>
             <figcaption className="font-mono text-xs text-muted-foreground">
               One real haul from the run below, drawn schematically. The rock
               (price) fell to the vein; the miner never chased it.

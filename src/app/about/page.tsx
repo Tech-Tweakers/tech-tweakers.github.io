@@ -6,7 +6,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "About | Tech Tweakers",
   description:
-    "A small team focused on cloud infrastructure, private LLM serving and agents.",
+    "Cloud infrastructure, private LLM serving and agents.",
 };
 
 const principles = [
@@ -35,9 +35,8 @@ export default function AboutPage() {
         <div className="max-w-3xl mx-auto space-y-8">
           <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">About</h1>
           <p className="text-xl text-muted-foreground leading-relaxed">
-            Tech Tweakers is a small engineering team that builds cloud
-            infrastructure, serves language models and writes the agents that
-            use them. We keep it lean on purpose.
+            Tech Tweakers builds cloud infrastructure, serves language models
+            and writes the agents that use them. Lean on purpose.
           </p>
         </div>
       </Section>
@@ -90,8 +89,8 @@ export default function AboutPage() {
               The corporate step came from there — not to change what this is,
               but to give it a foundation. The same hands-on engineering, now
               with the structure to bring more people in and build for the long
-              run. Lean on purpose: every project gets direct attention from
-              the people actually building it.
+              run. Every project gets direct attention from whoever builds
+              it.
             </p>
           </div>
 
