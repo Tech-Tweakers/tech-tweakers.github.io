@@ -222,7 +222,7 @@ export default function ProjectsPage() {
                 XCT taken to its extreme — three self-custody engines for
                 managing wealth on-chain, where the model steps out of the hot
                 path entirely. <strong>Miner</strong> mines SOL from volatility
-                and knows when to stop; <strong>Treasury</strong> preserves it;{" "}
+                and knows when to stop; <strong>Treasury</strong> preserves it (in audit);{" "}
                 <strong>Pirate</strong> hunts asymmetric bets. Deterministic
                 pipelines execute, the model supervises, and the books
                 reconcile against the blockchain, cent for cent.
