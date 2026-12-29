@@ -4,10 +4,7 @@ import {
   Pickaxe,
   MessageSquare,
   Check,
-  Bird,
   ShieldCheck,
-  Vault,
-  Hand,
   X,
 } from "lucide-react";
 import type { Metadata } from "next";
@@ -52,13 +49,11 @@ const competitors = [
 const sweepers = [
   {
     tag: "USDC sweeper",
-    icon: Vault,
     title: "Stores the surplus ore",
     body: "A background loop watches the wallet's total against the run's baseline. Whatever sits above the line is real, realized gain — swept into the savings vault, out of the line of fire. The operational wallet always returns to baseline; only the excess leaves.",
   },
   {
     tag: "composition rescue",
-    icon: Bird,
     title: "Keeps the wallet ready",
     body: "An independent loop keeps the wallet's SOL/USDC balance aligned to the regime — enough SOL to ride an upswing, enough USDC to rebuy on the dip. The engine arrives at every opportunity with ammunition, instead of caught empty.",
   },
@@ -154,13 +149,13 @@ export default function HenPage() {
             </h2>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-6">
-            <div className="rounded-xl border bg-card p-7 space-y-3">
-              <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-red-500/10 text-red-500">
-                <X className="h-5 w-5" />
+          <div className="grid md:grid-cols-2 gap-x-12 gap-y-8">
+            <div className="border-t pt-5 space-y-2">
+              <div className="text-xs font-mono uppercase tracking-wider text-muted-foreground">
+                the classic bot
               </div>
               <h3 className="font-semibold text-[15px]">
-                The classic bot stalls where it shouldn&apos;t
+                It stalls where it shouldn&apos;t
               </h3>
               <p className="text-sm text-muted-foreground leading-relaxed">
                 A grid bot works beautifully in a choppy market and struggles in a
@@ -171,9 +166,9 @@ export default function HenPage() {
               </p>
             </div>
 
-            <div className="rounded-xl border border-primary/30 bg-primary/5 p-7 space-y-3">
-              <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                <Hand className="h-5 w-5" />
+            <div className="border-t border-primary pt-5 space-y-2">
+              <div className="text-xs font-mono uppercase tracking-wider text-primary">
+                miner
               </div>
               <h3 className="font-semibold text-[15px]">Miner reads itself</h3>
               <p className="text-sm text-muted-foreground leading-relaxed">
@@ -299,35 +294,21 @@ export default function HenPage() {
             </p>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2">
-            {sweepers.map((s) => {
-              const Icon = s.icon;
-              return (
-                <div
-                  key={s.tag}
-                  className="rounded-lg border bg-card p-6 space-y-3"
-                >
-                  <div className="flex items-center gap-3">
-                    <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                      <Icon className="h-5 w-5" />
-                    </div>
-                    <span className="text-xs font-mono text-muted-foreground">
-                      {s.tag}
-                    </span>
-                  </div>
-                  <h4 className="font-semibold">{s.title}</h4>
-                  <p className="text-sm text-muted-foreground leading-relaxed">
-                    {s.body}
-                  </p>
-                </div>
-              );
-            })}
+          <div className="grid gap-x-12 gap-y-8 sm:grid-cols-2">
+            {sweepers.map((s) => (
+              <div key={s.tag} className="border-t pt-5 space-y-2">
+                <span className="text-xs font-mono uppercase tracking-wider text-muted-foreground">
+                  {s.tag}
+                </span>
+                <h4 className="font-semibold">{s.title}</h4>
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                  {s.body}
+                </p>
+              </div>
+            ))}
           </div>
 
-          <div className="rounded-lg border border-dashed bg-card/50 p-6 flex flex-col sm:flex-row sm:items-center gap-4">
-            <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary shrink-0">
-              <Vault className="h-5 w-5" />
-            </div>
+          <div className="border-t border-dashed pt-5 flex flex-col sm:flex-row sm:items-center gap-4">
             <div className="flex-1">
               <div className="flex items-center gap-2 mb-1">
                 <h4 className="font-semibold">Treasury</h4>
