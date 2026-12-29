@@ -31,7 +31,7 @@ const mechanics = [
     step: "02 · incubate",
     icon: Egg,
     title: "Incubates what didn't fill",
-    body: "A position that doesn't close on time doesn't die — it waits in the incubator for the price to return to its mark. Zero cost, capital free.",
+    body: "A position that doesn't close on time waits in the incubator for the price to return to its mark, with the capital already free. Most come back; some expire after a set time, and we count those too.",
   },
   {
     step: "03 · rebuy",
