@@ -77,7 +77,7 @@ export default function ProjectsPage() {
             Our Active Projects
           </h1>
           <p className="text-xl text-muted-foreground leading-relaxed">
-            What we build and what we run in production. All of it is ready to
+            What we build and what we run in production. Most of it is ready to
             run under your brand.
           </p>
         </div>

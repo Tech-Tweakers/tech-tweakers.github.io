@@ -6,7 +6,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "About | Tech Tweakers",
   description:
-    "A small team focused on cloud infrastructure, private LLM serving and agents.",
+    "A one-person studio focused on cloud infrastructure, private LLM serving and agents.",
 };
 
 const principles = [
