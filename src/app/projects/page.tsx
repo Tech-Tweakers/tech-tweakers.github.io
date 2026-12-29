@@ -77,7 +77,7 @@ export default function ProjectsPage() {
             Our Active Projects
           </h1>
           <p className="text-xl text-muted-foreground leading-relaxed">
-            What we build and what we run in production. All of it is ready to
+            What we build and what we run in production. Most of it is ready to
             run under your brand.
           </p>
         </div>
@@ -222,7 +222,7 @@ export default function ProjectsPage() {
                 XCT taken to its extreme — three self-custody engines for
                 managing wealth on-chain, where the model steps out of the hot
                 path entirely. <strong>Miner</strong> mines SOL from volatility
-                and knows when to stop; <strong>Treasury</strong> preserves it;{" "}
+                and knows when to stop; <strong>Treasury</strong> preserves it (in audit);{" "}
                 <strong>Pirate</strong> hunts asymmetric bets. Deterministic
                 pipelines execute, the model supervises, and the books
                 reconcile against the blockchain, cent for cent.

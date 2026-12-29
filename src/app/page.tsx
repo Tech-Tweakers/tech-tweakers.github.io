@@ -37,10 +37,10 @@ export default function Home() {
               Talk to Us
             </Link>
             <Link
-              href="/projects"
+              href="/cases"
               className="inline-flex h-11 items-center justify-center rounded-md border border-input bg-background px-8 text-sm font-medium shadow-sm transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
             >
-              See Our Projects
+              See Our Cases
             </Link>
           </div>
         </div>
@@ -185,6 +185,52 @@ export default function Home() {
               <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
             </Link>
           </div>
+        </div>
+      </Section>
+
+      {/* Cases */}
+      <Section>
+        <div className="text-center space-y-4 max-w-3xl mx-auto mb-16">
+          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
+            Recent Cases
+          </h2>
+          <p className="text-lg text-muted-foreground">
+            What went right, what went wrong, and the numbers behind each one.
+          </p>
+        </div>
+        <div className="grid gap-6 md:grid-cols-3">
+          {[
+            {
+              title: "An assistant that can’t make up an answer",
+              text: "The model never writes the answer: it picks the right page of the company’s own FAQ, and the customer reads the text the company published.",
+            },
+            {
+              title: "Half the experts, same score",
+              text: "We kept the busiest half of a 256-expert model, so a narrow task runs on an ordinary processor, with no graphics card.",
+            },
+            {
+              title: "Measured before anyone buys a machine",
+              text: "What it takes to run AI on your own hardware, answered with measurements before any money is spent.",
+            },
+          ].map((c) => (
+            <Link
+              key={c.title}
+              href="/cases"
+              className="flex flex-col gap-3 rounded-xl border bg-card p-6 transition-colors hover:border-primary/40"
+            >
+              <h3 className="font-bold">{c.title}</h3>
+              <p className="text-sm text-muted-foreground">{c.text}</p>
+            </Link>
+          ))}
+        </div>
+        <div className="mt-10 text-center">
+          <Link
+            href="/cases"
+            className="group inline-flex items-center text-primary font-medium hover:underline"
+          >
+            See all cases{" "}
+            <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+          </Link>
         </div>
       </Section>
 
