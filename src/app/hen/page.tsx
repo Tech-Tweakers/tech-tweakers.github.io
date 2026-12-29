@@ -4,8 +4,6 @@ import {
   Pickaxe,
   MessageSquare,
   Check,
-  TrendingDown,
-  Gem,
   Bird,
   ShieldCheck,
   Vault,
@@ -23,25 +21,21 @@ export const metadata: Metadata = {
 const mechanics = [
   {
     step: "01 · pickaxe",
-    icon: TrendingDown,
     title: "Swings into strength",
     body: "Price climbs, the engine sells SOL into the move and marks a vein: the price where it will rebuy cheaper. The pickaxe of the whole operation.",
   },
   {
     step: "02 · vein",
-    icon: Gem,
     title: "Marks the vein and waits",
     body: "You don't dig down to the vein; the price has to fall to it. A vein that isn't reached in time keeps waiting, with the capital already free. Most are reached; some expire as duds, and we count those too.",
   },
   {
     step: "03 · struck",
-    icon: Bird,
     title: "Strikes when the rock falls",
     body: "Price falls to the mark and the vein is struck: the SOL comes back cheaper than it was sold. A late haul, not a loss.",
   },
   {
     step: "04 · ore",
-    icon: Pickaxe,
     title: "Stores the ore",
     body: "Every struck vein leaves a haul behind. The surplus is swept off the table into an on-chain vault — mined ore, stored.",
   },
@@ -221,28 +215,68 @@ export default function HenPage() {
             </p>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {mechanics.map((m) => {
-              const Icon = m.icon;
-              return (
-                <div
-                  key={m.step}
-                  className="rounded-lg border bg-card p-6 space-y-3"
-                >
-                  <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                    <Icon className="h-5 w-5" />
-                  </div>
-                  <div className="text-xs font-mono text-muted-foreground">
-                    {m.step}
-                  </div>
-                  <h4 className="font-semibold">{m.title}</h4>
-                  <p className="text-sm text-muted-foreground leading-relaxed">
-                    {m.body}
-                  </p>
-                </div>
-              );
-            })}
-          </div>
+          <figure className="space-y-3">
+            <svg
+              viewBox="0 0 720 200"
+              role="img"
+              aria-labelledby="haul-title"
+              className="w-full h-auto text-muted-foreground"
+            >
+              <title id="haul-title">
+                One haul: SOL sold at $92.91, a vein marked $0.60 below, the
+                price falls to it and the vein is struck.
+              </title>
+              <line
+                x1="260"
+                y1="118"
+                x2="660"
+                y2="118"
+                className="stroke-primary"
+                strokeWidth="1.5"
+                strokeDasharray="5 5"
+              />
+              <polyline
+                points="20,160 90,142 150,118 205,84 260,56 320,74 372,66 428,92 480,82 540,108 590,118 650,128"
+                fill="none"
+                className="stroke-foreground"
+                strokeWidth="2"
+                strokeLinejoin="round"
+                strokeLinecap="round"
+              />
+              <circle cx="260" cy="56" r="5" className="fill-foreground" />
+              <circle cx="590" cy="118" r="6" className="fill-primary" />
+              <g className="fill-current font-mono" fontSize="12">
+                <text x="270" y="44">
+                  sold 1.276 SOL @ $92.91
+                </text>
+                <text x="270" y="140">
+                  vein $92.31 (−$0.60)
+                </text>
+                <text x="700" y="164" textAnchor="end" className="fill-primary">
+                  struck 4 h later · +$0.665 net
+                </text>
+                <text x="20" y="188">
+                  Oct 29, 21:29
+                </text>
+              </g>
+            </svg>
+            <figcaption className="font-mono text-xs text-muted-foreground">
+              One real haul from the run below, drawn schematically. The rock
+              (price) fell to the vein; the miner never chased it.
+            </figcaption>
+          </figure>
+
+          <ol className="grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
+            {mechanics.map((m) => (
+              <li key={m.step} className="space-y-1.5 border-t pt-4">
+                <div className="text-xs font-mono text-primary">{m.step}</div>
+                <h4 className="font-semibold">{m.title}</h4>
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                  {m.body}
+                </p>
+              </li>
+            ))}
+          </ol>
         </div>
       </Section>
 
