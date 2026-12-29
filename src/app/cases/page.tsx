@@ -4,12 +4,12 @@ import {
   ArrowRight,
   Check,
   Activity,
-  CloudUpload,
   Coins,
+  Cpu,
   LifeBuoy,
-  ListOrdered,
   MessagesSquare,
   RefreshCw,
+  Scissors,
   ShieldCheck,
   TriangleAlert,
   UserCheck,
@@ -19,7 +19,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Cases | Tech Tweakers",
   description:
-    "How we moved a trading platform to a setup that grows with demand and costs a fraction as much to run, closed it to the open internet, changed its parts without stopping it, and kept AI-written code under human review. And how we built a support assistant that only answers with text the company published.",
+    "How we moved a trading platform to a setup that grows with demand and costs a fraction as much to run, closed it to the open internet, changed its parts without stopping it, and kept AI-written code under human review. And how we built a support assistant that only answers with text the company published, cut an open model in half to run without a graphics card, and measured local AI before anyone bought hardware.",
 };
 
 type Stat = { value: string; label: string };
@@ -86,6 +86,75 @@ function Case({ icon: Icon, tag, title, intro, stats, points, note, basis }: Cas
 }
 
 const CASES: CaseProps[] = [
+  {
+    icon: MessagesSquare,
+    tag: "AI support · 2027",
+    title: "An assistant that can’t make up an answer",
+    intro:
+      "A company wanted AI to answer customer questions, without the risk of it inventing a price or a policy. So the model never writes the answer: it picks the right page of the company’s own FAQ, and the customer reads the text the company published.",
+    stats: [
+      { value: "59 of 59", label: "test questions handled correctly with the model" },
+      { value: "−87%", label: "text sent to the model per question" },
+    ],
+    points: [
+      "The model only chooses between pages that exist; the code checks the choice and delivers the published text as it is",
+      "When a question could mean two things, it offers a short menu instead of guessing; when it is out of scope, it says so",
+      "The test set comes from the FAQ itself, so it follows the content when the content changes",
+      "The model sees a short index instead of the whole FAQ, which makes each question cheaper and faster",
+    ],
+    note: {
+      label: "Not yet.",
+      text: "Customers don’t phrase things the way a FAQ does. The next step is to measure it with real, anonymized questions before it talks to anyone outside the company.",
+    },
+    basis:
+      "One question per FAQ page, plus five checks for ambiguous, out-of-scope and trap questions. Simple word search, with no model, got 56 of the same 59 right and fell for one trap. Text sent: from about 19 thousand to 2.4 thousand tokens per question.",
+  },
+  {
+    icon: Scissors,
+    tag: "Model optimization · 2027",
+    title: "Half the experts, same score",
+    intro:
+      "Qwen4 is an open AI model made of 256 internal experts, and it only calls a few of them for each word. We measured which ones our kind of work really uses, kept the busiest half and removed the rest, so a narrow task can run on an ordinary processor, with no graphics card.",
+    stats: [
+      { value: "256 → 128", label: "experts, with no retraining" },
+      { value: "59 of 59", label: "support questions right, on a processor alone" },
+    ],
+    points: [
+      "Chose what to cut from real working sessions, not by guessing: the half we kept covers about 86% of the model’s own choices",
+      "The main weights went from about 20.5 GB to 11.5 GB, and the test peaked at 10 GB of memory",
+      "The measuring runs locally and only decides what to remove; no data goes into the model",
+      "What it loses is general knowledge, so we use it for narrow tasks like picking the right page, and the full model for everything else",
+    ],
+    note: {
+      label: "What went wrong.",
+      text: "We also tried keeping only 64. It looked almost as good on the test set, then got stuck repeating itself on 6 of 20 messy questions. We dropped it: the limit is where it still works, not where it still fits.",
+    },
+    basis:
+      "Measured on our own bench, one run per setup, on an 8-core desktop processor: half of the 59 answers came in under 4.5 seconds, the slowest took 32. Messy questions on a laptop took about 30 seconds, or 8 with the model’s reasoning off and a few more misses.",
+  },
+  {
+    icon: Cpu,
+    tag: "Local AI · 2027",
+    title: "Measured before anyone buys a machine",
+    intro:
+      "A company wanted to know what it takes to run AI on its own hardware: for customer support, and as an assistant for its developers. We answered with measurements and the manufacturers’ manuals, before any money was spent.",
+    stats: [
+      { value: "~10", label: "open models put through the same code review test" },
+      { value: "3×", label: "less work done when two users share one model unqueued" },
+    ],
+    points: [
+      "Every model got the same task, with known defects to find. Inventing one counts against it, because someone has to check it",
+      "Split the need in two: support runs a small model on a processor, while the developers’ assistant needs the full one and a graphics card",
+      "Checked each graphics card against the server’s own manual: power, slots, cooling and memory, not only price",
+      "Compared reusing a server, buying a machine and renting one in the cloud, and suggested a short trial before buying",
+    ],
+    note: {
+      label: "What went wrong.",
+      text: "Our first notes had two mistakes about the hardware, one of them a type of memory that server doesn’t accept. The official manual corrected us while it was still a line in a document, not a box on someone’s desk.",
+    },
+    basis:
+      "A study, not an installation: speeds come from our own bench, and the purchase is the company’s decision. How many developers one machine can serve at the same time is still to be measured.",
+  },
   {
     icon: Coins,
     tag: "Cost and growth · 2026",
@@ -216,75 +285,6 @@ const CASES: CaseProps[] = [
     },
     basis:
       "The numbers come from the project’s commit history. The rules were written by the client’s tech lead; our part was the data and the infrastructure, and making the pipeline enforce the rules is the next step.",
-  },
-  {
-    icon: MessagesSquare,
-    tag: "AI support · 2027",
-    title: "An assistant that can’t make up an answer",
-    intro:
-      "A company wanted AI to answer customer questions, without the risk of it inventing a price or a policy. So the model never writes the answer: it picks the right page of the company’s own FAQ, and the customer reads the text the company published.",
-    stats: [
-      { value: "59 of 59", label: "test questions handled correctly with the model" },
-      { value: "−87%", label: "text sent to the model per question" },
-    ],
-    points: [
-      "The model only chooses between pages that exist; the code checks the choice and delivers the published text as it is",
-      "When a question could mean two things, it offers a short menu instead of guessing; when it is out of scope, it says so",
-      "The test set comes from the FAQ itself, so it follows the content when the content changes",
-      "The model sees a short index instead of the whole FAQ, which makes each question cheaper and faster",
-    ],
-    note: {
-      label: "Not yet.",
-      text: "Customers don’t phrase things the way a FAQ does. The next step is to measure it with real, anonymized questions before it talks to anyone outside the company.",
-    },
-    basis:
-      "One question per FAQ page, plus five checks for ambiguous, out-of-scope and trap questions. Simple word search, with no model, got 56 of the same 59 right and fell for one trap. Text sent: from about 19 thousand to 2.4 thousand tokens per question.",
-  },
-  {
-    icon: ListOrdered,
-    tag: "Reliability · 2027",
-    title: "Still answering when the model doesn’t",
-    intro:
-      "AI models get slow, busy or unavailable. A support channel can’t. We built the assistant so that a problem with the model costs some precision, not the answer.",
-    stats: [
-      { value: "2", label: "ways to answer: with the model, and without it" },
-      { value: "0", label: "restarts to publish new content" },
-    ],
-    points: [
-      "Questions wait in a short queue in front of the model; when it is full or the model fails, a simple search answers instead of an error",
-      "Time in the queue and time in the model are measured apart, so a busy day doesn’t look like a slow model",
-      "New content is read and checked before it goes live; if anything is wrong with it, the current version keeps answering",
-      "Every answer records how it was reached and, when the model was skipped, why",
-    ],
-    note: {
-      label: "What went wrong.",
-      text: "Our first version of the content update passed its tests and still couldn’t be used: another access check, earlier in the path, refused the request. Our own review caught it before release, and the test now goes through the same path as a real request.",
-    },
-    basis:
-      "Tested by making each part fail on purpose: a full queue, a crash while answering, broken content. It has not been through a busy day with real customers yet.",
-  },
-  {
-    icon: CloudUpload,
-    tag: "Delivery · 2027",
-    title: "An AI project inside the company’s own cloud",
-    intro:
-      "A prototype on someone’s laptop is easy. This one had to live in the company’s cloud, under its access rules and next to other teams’ systems, without getting in their way.",
-    stats: [
-      { value: "1", label: "script creates, checks and removes everything" },
-      { value: "0", label: "passwords for the app to fetch its own image" },
-    ],
-    points: [
-      "Everything we create is labelled, and the removal step only touches what carries that label",
-      "The app proves who it is with an identity the cloud manages, so there is no password to leak or to renew",
-      "Every change goes through automatic checks: build, tests and a search for leaked secrets",
-      "The production branch only accepts a change approved by someone on the client’s side",
-    ],
-    note: {
-      label: "Not yet.",
-      text: "It runs there today with simple search only. Turning the model on, putting the company’s sign-in in front of it and publishing from the pipeline are the next steps.",
-    },
-    basis:
-      "Describes a proof of concept, not a system in production. It uses the smallest setup that does the job, and grows when there is use to justify it.",
   },
 ];
 
