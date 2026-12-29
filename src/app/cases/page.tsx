@@ -4,8 +4,11 @@ import {
   ArrowRight,
   Check,
   Activity,
+  CloudUpload,
   Coins,
   LifeBuoy,
+  ListOrdered,
+  MessagesSquare,
   RefreshCw,
   ShieldCheck,
   TriangleAlert,
@@ -16,7 +19,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Cases | Tech Tweakers",
   description:
-    "How we moved a trading platform to a setup that grows with demand and costs a fraction as much to run, closed it to the open internet, changed its parts without stopping it, and kept AI-written code under human review.",
+    "How we moved a trading platform to a setup that grows with demand and costs a fraction as much to run, closed it to the open internet, changed its parts without stopping it, and kept AI-written code under human review. And how we built a support assistant that only answers with text the company published.",
 };
 
 type Stat = { value: string; label: string };
@@ -213,6 +216,75 @@ const CASES: CaseProps[] = [
     },
     basis:
       "The numbers come from the project’s commit history. The rules were written by the client’s tech lead; our part was the data and the infrastructure, and making the pipeline enforce the rules is the next step.",
+  },
+  {
+    icon: MessagesSquare,
+    tag: "AI support · 2027",
+    title: "An assistant that can’t make up an answer",
+    intro:
+      "A company wanted AI to answer customer questions, without the risk of it inventing a price or a policy. So the model never writes the answer: it picks the right page of the company’s own FAQ, and the customer reads the text the company published.",
+    stats: [
+      { value: "59 of 59", label: "test questions handled correctly with the model" },
+      { value: "−87%", label: "text sent to the model per question" },
+    ],
+    points: [
+      "The model only chooses between pages that exist; the code checks the choice and delivers the published text as it is",
+      "When a question could mean two things, it offers a short menu instead of guessing; when it is out of scope, it says so",
+      "The test set comes from the FAQ itself, so it follows the content when the content changes",
+      "The model sees a short index instead of the whole FAQ, which makes each question cheaper and faster",
+    ],
+    note: {
+      label: "Not yet.",
+      text: "Customers don’t phrase things the way a FAQ does. The next step is to measure it with real, anonymized questions before it talks to anyone outside the company.",
+    },
+    basis:
+      "One question per FAQ page, plus five checks for ambiguous, out-of-scope and trap questions. Simple word search, with no model, got 56 of the same 59 right and fell for one trap. Text sent: from about 19 thousand to 2.4 thousand tokens per question.",
+  },
+  {
+    icon: ListOrdered,
+    tag: "Reliability · 2027",
+    title: "Still answering when the model doesn’t",
+    intro:
+      "AI models get slow, busy or unavailable. A support channel can’t. We built the assistant so that a problem with the model costs some precision, not the answer.",
+    stats: [
+      { value: "2", label: "ways to answer: with the model, and without it" },
+      { value: "0", label: "restarts to publish new content" },
+    ],
+    points: [
+      "Questions wait in a short queue in front of the model; when it is full or the model fails, a simple search answers instead of an error",
+      "Time in the queue and time in the model are measured apart, so a busy day doesn’t look like a slow model",
+      "New content is read and checked before it goes live; if anything is wrong with it, the current version keeps answering",
+      "Every answer records how it was reached and, when the model was skipped, why",
+    ],
+    note: {
+      label: "What went wrong.",
+      text: "Our first version of the content update passed its tests and still couldn’t be used: another access check, earlier in the path, refused the request. Our own review caught it before release, and the test now goes through the same path as a real request.",
+    },
+    basis:
+      "Tested by making each part fail on purpose: a full queue, a crash while answering, broken content. It has not been through a busy day with real customers yet.",
+  },
+  {
+    icon: CloudUpload,
+    tag: "Delivery · 2027",
+    title: "An AI project inside the company’s own cloud",
+    intro:
+      "A prototype on someone’s laptop is easy. This one had to live in the company’s cloud, under its access rules and next to other teams’ systems, without getting in their way.",
+    stats: [
+      { value: "1", label: "script creates, checks and removes everything" },
+      { value: "0", label: "passwords for the app to fetch its own image" },
+    ],
+    points: [
+      "Everything we create is labelled, and the removal step only touches what carries that label",
+      "The app proves who it is with an identity the cloud manages, so there is no password to leak or to renew",
+      "Every change goes through automatic checks: build, tests and a search for leaked secrets",
+      "The production branch only accepts a change approved by someone on the client’s side",
+    ],
+    note: {
+      label: "Not yet.",
+      text: "It runs there today with simple search only. Turning the model on, putting the company’s sign-in in front of it and publishing from the pipeline are the next steps.",
+    },
+    basis:
+      "Describes a proof of concept, not a system in production. It uses the smallest setup that does the job, and grows when there is use to justify it.",
   },
 ];
 
